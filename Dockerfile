@@ -9,8 +9,8 @@ RUN set -eux ; \
     pip3 install --root-user-action=ignore -r /usr/local/src/requirements.txt ; \
     rm -f /usr/local/src/requirements.txt
 
-RUN set -eux ; \ 
-    find / \! \( -path /proc -prune -o -path /sys -prune \) -perm /06000 -type f -exec chmod -v a-s {} \;
+RUN set -eux ; \
+    find / -xdev -perm /06000 -type f -exec chmod -v a-s {} \;
 
 RUN set -eux ; \
     mkdir -m 0755 /var/empty ; \
