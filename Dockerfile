@@ -1,4 +1,4 @@
-FROM docker.io/library/python:3.14.10-slim
+FROM docker.io/library/python:3.14.11-slim
 
 COPY requirements.txt /usr/local/src
 
